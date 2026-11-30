@@ -36,7 +36,9 @@ jobs:
 
   e2e:
     name: playwright e2e
-    runs-on: ubuntu-latest
+    # Playwright 1.59.x는 ubuntu-latest(26.04)용 의존성 설치를 지원하지 않는다.
+    # 공식 지원 OS로 고정 — Playwright 업그레이드 시 latest 복귀 검토.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
